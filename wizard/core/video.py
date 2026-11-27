@@ -184,7 +184,7 @@ def add_overlay(file, string_asset, frame_number, frange, frame_rate, focal_len)
     return out
 
 
-def video_from_render(export_version_id, ics, ocs, channel, frame_rate, comment='', overlay=True):
+def video_from_render(export_version_id, ics, ocs, filename, channel, frame_rate, comment='', overlay=True):
 
     directory = assets.get_export_version_path(export_version_id)
     export_id = project.get_export_version_data(export_version_id, 'export_id')
@@ -198,6 +198,8 @@ def video_from_render(export_version_id, ics, ocs, channel, frame_rate, comment=
 
     files_dic = dict()
     for file in path_utils.listdir(directory):
+        if filename not in file:
+            continue
         extension = path_utils.splitext(file)[-1].replace('.', '')
         if extension not in files_dic.keys():
             files_dic[extension] = []

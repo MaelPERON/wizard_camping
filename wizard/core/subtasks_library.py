@@ -473,7 +473,7 @@ def threaded_copy(files_list, destination, max_threads=16, print_stdout=False):
         'Threaded copy started as subtask, open the subtask manager to get more informations')
 
 
-def create_video_from_render(export_version_id, ics, ocs, channel, frame_rate, comment='', overlay=True, print_stdout=False):
+def create_video_from_render(export_version_id, ics, ocs, filename, channel, frame_rate, comment='', overlay=True, print_stdout=False):
     """
     Starts a subtask to create a video from a render.
 
@@ -481,6 +481,8 @@ def create_video_from_render(export_version_id, ics, ocs, channel, frame_rate, c
         export_version_id (int): The ID of the export version to create the video from.
         ics (str): The input color space for the render.
         ocs (str): The output color space for the video.
+        filename (str): The name of the output video file.
+        channel (str): The channel to use for the video.
         frame_rate (float): The frame rate of the resulting video.
         comment (str, optional): A comment to include in the video metadata. Defaults to an empty string.
         overlay (bool, optional): Whether to include an overlay in the video. Defaults to True.
@@ -503,7 +505,7 @@ def create_video_from_render(export_version_id, ics, ocs, channel, frame_rate, c
     command = "# coding: utf-8\n"
     command += "from wizard.gui import gui_server\n"
     command += "from wizard.core import video\n"
-    command += f"video.video_from_render({export_version_id}, '{ics}', '{ocs}', '{channel}', {frame_rate}, comment='''{comment}''', overlay={overlay})\n"
+    command += f"video.video_from_render({export_version_id}, '{ics}', '{ocs}', '{filename}', '{channel}', {frame_rate}, comment='''{comment}''', overlay={overlay})\n"
     command += "gui_server.refresh_team_ui()\n"
     command += "print('wizard_task_status:done')\n"
     task = subtask.subtask(pycmd=command, print_stdout=print_stdout)
