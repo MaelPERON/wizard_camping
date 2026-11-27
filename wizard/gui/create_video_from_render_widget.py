@@ -5,6 +5,7 @@
 # Python modules
 from PyQt6 import QtWidgets, QtCore, QtGui
 import logging
+import re
 
 # Wizard gui modules
 from wizard.gui import gui_utils
@@ -85,10 +86,20 @@ class create_video_from_render_widget(QtWidgets.QDialog):
         self.channel_combobox.addItems(channels)
 
     def create_video(self):
+        match = re.search(r'(.*) \((.*?)\)', self.channel_combobox.currentText())
+        if not match:
+            logger.error("No channel selected. Please select a channel to create the video.")
+            raise ValueError("No channel selected. Please select a channel to create the video.")
+        
+        channel, digitless = match.group(1), match.group(2)
+
+        filename = re.sub(r'%d.*', '', digitless)
+
         subtasks_library.create_video_from_render(self.export_version_id,
                                                   self.input_color_space_combobox.currentText(),
                                                   self.output_color_space_combobox.currentText(),
-                                                  channel=self.channel_combobox.currentText(),
+                                                  filename=filename,
+                                                  channel=channel,
                                                   frame_rate=self.frame_rate_spinBox.value(),
                                                   comment=self.comment_textEdit.toPlainText(),
                                                   overlay=self.burn_details_checkbox.isChecked())
