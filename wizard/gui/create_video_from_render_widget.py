@@ -5,6 +5,7 @@
 # Python modules
 from PyQt6 import QtWidgets, QtCore, QtGui
 import logging
+import re
 
 # Wizard gui modules
 from wizard.gui import gui_utils
@@ -56,20 +57,49 @@ class create_video_from_render_widget(QtWidgets.QDialog):
 
     def fill_channels(self):
         directory = assets.get_export_version_path(self.export_version_id)
-        file = None
+        files_dic = {}
         for file in path_utils.listdir(directory):
             if file.endswith('.exr'):
-                break
-        if not file:
-            return 
-        file = path_utils.join(directory, file)
-        self.channel_combobox.addItems(ocio_utils.get_exr_channel_groups(file))
+                digitless = re.sub(r'\d+', '%d', file)
+                if not digitless in files_dic:
+                    files_dic[digitless] = file
+
+        if not files_dic:
+            return
+
+        channels = []
+
+        for digitless, file in files_dic.items():
+            path = path_utils.join(directory, file)
+            _channels = ocio_utils.get_exr_channel_groups(path)
+            for channel in _channels:
+                if channel not in channels:
+                    channels.append((digitless, channel))
+
+        def sort_channels(item):
+            prio = 0 if "beauty" in item[0].lower() else 1
+            alpha = item[1].lower()
+            return (prio, alpha)
+
+        channels.sort(key=sort_channels)
+        channels = [f"{channel} ({digitless})" for digitless, channel in channels]
+        self.channel_combobox.addItems(channels)
 
     def create_video(self):
+        match = re.search(r'(.*) \((.*?)\)', self.channel_combobox.currentText())
+        if not match:
+            logger.error("No channel selected. Please select a channel to create the video.")
+            raise ValueError("No channel selected. Please select a channel to create the video.")
+        
+        channel, digitless = match.group(1), match.group(2)
+
+        filename = re.sub(r'%d.*', '', digitless)
+
         subtasks_library.create_video_from_render(self.export_version_id,
                                                   self.input_color_space_combobox.currentText(),
                                                   self.output_color_space_combobox.currentText(),
-                                                  channel=self.channel_combobox.currentText(),
+                                                  filename=filename,
+                                                  channel=channel,
                                                   frame_rate=self.frame_rate_spinBox.value(),
                                                   comment=self.comment_textEdit.toPlainText(),
                                                   overlay=self.burn_details_checkbox.isChecked())
