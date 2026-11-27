@@ -313,7 +313,8 @@ def convert_exr_to_png_with_color_transform(files, output_dir, ics, ocs, channel
         cpu = processor.getDefaultCPUProcessor()
 
         # Apply the color transform to the existing RGBA pixel data
-        for file in files:
+        for i, file in enumerate(files):
+            logger.info(f'Converting EXR to PNG: {file} ({i+1}/{len(files)})')
             img = exr_to_rgba_array(file, channel=channel)
             cpu.applyRGBA(img)
             file_path = path_utils.join(
@@ -341,8 +342,8 @@ def convert_exr_to_png(files, output_dir):
           `path_utils.join`, `path_utils.basename`, `path_utils.splitext`, and `save_as_png`.
         - The output PNG files will have the same base name as the input EXR files.
     """
-    for file in files:
-        logger.info(f"Converting EXR to PNG: {file}")
+    for i, file in enumerate(files):
+        logger.info(f"Converting EXR to PNG: {file} ({i+1}/{len(files)})")
         img = exr_to_rgba_array(file)
         file_path = path_utils.join(
             output_dir, f"{path_utils.basename(path_utils.splitext(file)[0])}.png")
