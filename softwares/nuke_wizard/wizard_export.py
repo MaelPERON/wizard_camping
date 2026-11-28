@@ -106,9 +106,11 @@ def export_texturing(export_dir, frange, format, prepare_only=False):
         node['use_limit'].setValue(True)
         node.knob('afterFrameRender')
         if prepare_only:
-            logger.info(f"Prepared EXR export to {export_dir}")
-            return
+            continue
         nuke.execute(node.name(), frange[0], frange[1], 1)
+
+    if prepare_only:
+        logger.info(f"Prepared texturing export to {export_dir}")
 
 
 def reopen(scene):
