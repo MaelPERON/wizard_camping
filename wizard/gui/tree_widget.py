@@ -1311,7 +1311,7 @@ class instance_creation_widget(QtWidgets.QDialog):
         super(instance_creation_widget, self).__init__(parent)
         self.request_frames = request_frames
         self.inframe = 100
-        self.outframe = 220
+        self.outframe = 291
         self.preroll = 100
         self.postroll = 0
         self.title = title
@@ -1612,7 +1612,7 @@ class edit_frame_range_widget(QtWidgets.QDialog):
 
         self.outframe_spinBox = QtWidgets.QSpinBox()
         self.outframe_spinBox.setRange(-1000000, 100000)
-        self.outframe_spinBox.setValue(220)
+        self.outframe_spinBox.setValue(291)
         self.outframe_spinBox.setButtonSymbols(
             QtWidgets.QSpinBox.ButtonSymbols.NoButtons)
         self.frange_layout.addWidget(self.outframe_spinBox)
