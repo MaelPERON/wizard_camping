@@ -863,7 +863,7 @@ class edit_frame_range_widget(QtWidgets.QDialog):
 
         self.outframe_spinBox = QtWidgets.QSpinBox()
         self.outframe_spinBox.setRange(-1000000, 100000)
-        self.outframe_spinBox.setValue(220)
+        self.outframe_spinBox.setValue(291)
         self.outframe_spinBox.setButtonSymbols(
             QtWidgets.QSpinBox.ButtonSymbols.NoButtons)
         self.frange_layout.addWidget(self.outframe_spinBox)
