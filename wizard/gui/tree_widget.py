@@ -1651,6 +1651,8 @@ class search_thread(QtCore.QThread):
 
     def run(self):
         all_stages = project.get_all_stages()
+        all_assets_groups = project.get_all_assets_groups()
+
         keywords_sets = self.string.split('+')
         for keywords_set in keywords_sets:
             keywords = keywords_set.split('&')
@@ -1677,7 +1679,6 @@ class search_thread(QtCore.QThread):
                 if all(keyword.upper() in data.upper() for keyword in keywords):
                     self.item_signal.emit(('stage', stage_row['id']))
 
-            all_assets_groups = project.get_all_assets_groups()
             for assets_group_row in all_assets_groups:
 
                 assets_group_row_cp = copy.deepcopy(assets_group_row)
