@@ -16,6 +16,7 @@ nuke.menu('Nuke').addMenu("Wizard")
 nuke.menu('Nuke').addCommand("Wizard/Save", "wizard_plugin.save_increment()")
 nuke.menu('Nuke').addCommand("Wizard/Export data", "wizard_plugin.export()")
 nuke.menu('Nuke').addCommand("Wizard/Prepare export", "wizard_plugin.export(prepare_only=True)")
+nuke.menu('Nuke').addCommand("Wizard/Reload plugin", "wizard_plugin.reload_plugin()")
 
 menu = nuke.menu('Nuke').findItem('Wizard')
 menu.addSeparator()

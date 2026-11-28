@@ -8,6 +8,8 @@ import logging
 
 # Houdini modules
 import nuke
+import sys
+from importlib import reload
 
 # Wizard modules
 import wizard_communicate
@@ -22,6 +24,13 @@ logger = logging.getLogger(__name__)
 
 def save_increment(comment=''):
     wizard_tools.save_increment(comment=comment)
+
+
+def reload_plugin():
+    for name, module in sys.modules.copy().items():
+        if name.startswith("nuke_wizard"):
+            print(f"Reloading module: {name}")
+            reload(module)
 
 
 def export(prepare_only=False):
