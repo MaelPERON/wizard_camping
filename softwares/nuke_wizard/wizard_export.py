@@ -105,8 +105,6 @@ def export_texturing(export_dir, frange, format, prepare_only=False):
         node['file'].setValue(file)
         node['use_limit'].setValue(True)
         node.knob('afterFrameRender')
-        nuke.addAfterRender(after_exr_render, args=(frange))
-        nuke.addAfterFrameRender(wizard_tools.by_frame_progress, args=(frange))
         if prepare_only:
             logger.info(f"Prepared EXR export to {export_dir}")
             return
