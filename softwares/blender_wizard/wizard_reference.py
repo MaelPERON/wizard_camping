@@ -202,6 +202,8 @@ def import_usd(file_path, reference_dic, parent_collection=None):
         parent_collection = bpy.context.scene.collection
     bpy.ops.object.select_all(action='DESELECT')
     bpy.ops.wm.usd_import(
+        import_proxy=True,
+        import_render=False,
         filepath=file_path)
     if os.path.basename(file_path) not in bpy.data.cache_files.keys():
         return
