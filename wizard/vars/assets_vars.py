@@ -123,7 +123,7 @@ _sequences_stages_list_ = [_layout_,
 _library_stages_list_ = list(set(
     _assets_stages_list_ + _sequences_stages_list_ + [_custom_stage_, _camera_rig_]))
 
-_camera_export_stages_ = [_animation_, _layout_]
+_camera_export_stages_ = [_animation_, _layout_, _camera_]
 _rendering_export_stages_ = [_shading_, _lighting_]
 
 _stages_list_ = dict()
