@@ -59,6 +59,7 @@ _substance_designer_ = 'substance_designer'
 _nuke_ = 'nuke'
 _houdini_ = 'houdini'
 _blender_ = 'blender'
+_keyframe_ = 'keyframe_pro'
 
 _available_icons_list_ = []
 
@@ -548,6 +549,7 @@ _softwares_icons_dic_[_substance_designer_] = path_utils.join(
 _softwares_icons_dic_[_nuke_] = path_utils.join(_icons_path_, 'nuke.svg')
 _softwares_icons_dic_[_houdini_] = path_utils.join(_icons_path_, 'houdini.svg')
 _softwares_icons_dic_[_blender_] = path_utils.join(_icons_path_, 'blender.svg')
+_softwares_icons_dic_[_keyframe_] = path_utils.join(_icons_path_, 'keyframe_pro.png')
 for key in _softwares_icons_dic_.keys():
     _available_icons_list_.append(_softwares_icons_dic_[key])
 
