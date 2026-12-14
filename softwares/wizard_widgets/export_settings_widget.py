@@ -63,7 +63,11 @@ class export_settings_widget(QtWidgets.QDialog):
         elif not self.need_nspace_list:
             self.accept()
         else:
-            logger.warning('Please select assets to export')
+            confirm_empty = confirm_empty_widget(self)
+            if confirm_empty.exec() == dialog_accepted:
+                self.accept()
+            else:
+                logger.warning('Please select assets to export')
 
     def get_selected_nspaces(self):
         selected_nspaces = []
@@ -212,3 +216,24 @@ class export_settings_widget(QtWidgets.QDialog):
         self.batch_button.setDefault(True)
         self.batch_button.setAutoDefault(True)
         self.buttons_layout.addWidget(self.batch_button)
+
+
+
+class confirm_empty_widget(QtWidgets.QDialog):
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle('Confirm Empty')
+        self.setModal(True)
+        self.resize(300, 100)
+
+        self.layout = QtWidgets.QVBoxLayout()
+        self.setLayout(self.layout)
+
+        self.label = QtWidgets.QLabel('Are you sure you want to export an empty list?')
+        self.layout.addWidget(self.label)
+
+        self.button_box = QtWidgets.QDialogButtonBox(
+            QtWidgets.QDialogButtonBox.Ok | QtWidgets.QDialogButtonBox.Cancel)
+        self.button_box.accepted.connect(self.accept)
+        self.button_box.rejected.connect(self.reject)
+        self.layout.addWidget(self.button_box)

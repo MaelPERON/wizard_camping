@@ -6,6 +6,7 @@
 import traceback
 import os
 import logging
+import hou
 
 # Wizard modules
 import wizard_communicate
@@ -27,9 +28,11 @@ def main(nspace_list, frange, comment='', prepare_only=False):
                     export_cfx(rigging_reference, frange,
                                comment=comment, prepare_only=prepare_only)
             if not at_least_one:
+                export_manual_cfx(frange, comment=comment, prepare_only=prepare_only)
                 logger.warning(
                     f"Nothing to export from namespace list : {nspace_list}")
         else:
+            export_manual_cfx(frange, comment=comment, prepare_only=prepare_only)
             logger.warning(
                 "No rigging or grooming references found in wizard description")
     except:
@@ -67,6 +70,20 @@ def export_cfx(rigging_reference, frange, comment='', prepare_only=False):
             asset_name, count, out_nodes_dic[out_node_name])
         wizard_export.export(stage_name='cfx', export_name=export_name, out_node=out_node_name,
                              exported_string_asset=exported_string_asset, frange=frange, parent=rig_nspace, comment=comment, prepare_only=prepare_only)
+
+
+def export_manual_cfx(frange, comment='', prepare_only=False):
+    out_nodes_dic = wizard_tools.get_export_nodes(
+        'wizard_cfx_output')
+
+    if not out_nodes_dic:
+        logger.warning("No export nodes found...")
+        return
+
+    for node_name, export_name in out_nodes_dic.items():
+        wizard_export.trigger_before_export_hook('cfx', export_name)
+        wizard_export.export(stage_name='cfx', export_name=export_name, out_node=node_name,
+                             exported_string_asset=export_name, frange=frange, parent=None, comment=comment, prepare_only=prepare_only)
 
 
 def buid_export_name(asset_name, count, var):
