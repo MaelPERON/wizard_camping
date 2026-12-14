@@ -56,6 +56,7 @@ _substance_designer_ = 'substance_designer'
 _nuke_ = 'nuke'
 _houdini_ = 'houdini'
 _blender_ = 'blender'
+_keyframe_ = 'keyframe_pro'
 _wizard_ = 'wizard'
 
 _softwares_list_ = [_maya_,
@@ -64,7 +65,8 @@ _softwares_list_ = [_maya_,
                     _substance_designer_,
                     _nuke_,
                     _blender_,
-                    _houdini_]
+                    _houdini_,
+                    _keyframe_]
 
 # Extensions
 _extensions_dic_ = dict()
@@ -94,6 +96,7 @@ _file_command_[
     _houdini_] = f'"{_executable_key_}" "{_file_key_}" waitforui "{_script_key_}" '
 _file_command_[
     _blender_] = f'"{_executable_key_}" "{_file_key_}" --python "{_script_key_}"'
+_file_command_[_keyframe_] = f'"{_executable_key_}" "{_file_key_}"'
 
 _no_file_command_ = dict()
 _no_file_command_[_maya_] = f'"{_executable_key_}" -script "{_script_key_}"'
@@ -106,6 +109,7 @@ _no_file_command_[
     _houdini_] = f'"{_executable_key_}" waitforui "{_script_key_}" '
 _no_file_command_[
     _blender_] = f'"{_executable_key_}" --python "{_script_key_}"'
+_file_command_[_keyframe_] = f'"{_executable_key_}"'
 
 _batch_file_command_ = dict()
 _batch_file_command_[
