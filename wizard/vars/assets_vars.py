@@ -150,11 +150,12 @@ _ext_dic_[_grooming_][_maya_] = ['ma', 'abc']
 _ext_dic_[_grooming_][_blender_] = ['blend', 'abc']
 _ext_dic_[_grooming_][_houdini_] = ['hip', 'abc']
 _ext_dic_[_texturing_] = dict()
-_ext_dic_[_texturing_][_maya_] = ['exr', 'png', 'tiff', 'jpg', 'jpeg']
-_ext_dic_[_texturing_][_blender_] = ['exr', 'png', 'jpg', 'jpeg']
 _ext_dic_[_texturing_][_substance_painter_] = ['exr', 'png', 'jpg', 'jpeg']
 _ext_dic_[_texturing_][_substance_designer_] = [
     'sbsar', 'exr', 'png', 'jpg', 'jpeg']
+_ext_dic_[_texturing_][_nuke_] = ['exr', 'png', 'jpg', 'jpeg']
+_ext_dic_[_texturing_][_blender_] = ['exr', 'png', 'jpg', 'jpeg']
+_ext_dic_[_texturing_][_maya_] = ['exr', 'png', 'tiff', 'jpg', 'jpeg']
 _ext_dic_[_texturing_][_houdini_] = ['exr', 'png', 'tiff', 'jpg', 'jpeg']
 _ext_dic_[_shading_] = dict()
 _ext_dic_[_shading_][_maya_] = ['ma']
@@ -214,7 +215,7 @@ _stage_softwares_rules_dic_[_rigging_] = [_maya_, _houdini_, _blender_]
 _stage_softwares_rules_dic_[_grooming_] = [
     _maya_, _houdini_, _blender_, _guerilla_render_]
 _stage_softwares_rules_dic_[_texturing_] = [
-    _substance_painter_, _substance_designer_, _maya_, _houdini_, _blender_, _guerilla_render_]
+    _substance_painter_, _substance_designer_, _nuke_, _maya_, _houdini_, _blender_, _guerilla_render_]
 _stage_softwares_rules_dic_[_shading_] = [
     _guerilla_render_, _maya_, _houdini_, _blender_]
 _stage_softwares_rules_dic_[_layout_] = [_maya_, _houdini_, _blender_]
