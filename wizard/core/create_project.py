@@ -223,11 +223,11 @@ def init_project(project_name,
     for software in softwares_vars._softwares_list_:
         software_id = project.add_software(
             software,
-            softwares_vars._extensions_dic_[software],
-            softwares_vars._file_command_[software],
-            softwares_vars._no_file_command_[software],
-            softwares_vars._batch_file_command_[software],
-            softwares_vars._batch_no_file_command_[software]
+            softwares_vars._extensions_dic_.get(software, []),
+            softwares_vars._file_command_.get(software, ""),
+            softwares_vars._no_file_command_.get(software, ""),
+            softwares_vars._batch_file_command_.get(software, ""),
+            softwares_vars._batch_no_file_command_.get(software, "")
         )
 
         # Create extension rows for each stage and software

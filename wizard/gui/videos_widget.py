@@ -10,6 +10,8 @@ import time
 import logging
 import traceback
 import copy
+import subprocess
+import shlex
 
 # Wizard modules
 from wizard.core import launch
@@ -437,6 +439,9 @@ class videos_widget(QtWidgets.QWidget):
         archive_action = None
         comment_action = None
         if len(selection) >= 1:
+            keyframe_action = menu.addAction(QtGui.QIcon(
+                ressources._softwares_icons_dic_[ressources._keyframe_]),
+                'Open in keyframe')
             archive_action = menu.addAction(QtGui.QIcon(
                 ressources._tool_archive_), 'Archive video(s)')
             comment_action = menu.addAction(QtGui.QIcon(
@@ -451,6 +456,8 @@ class videos_widget(QtWidgets.QWidget):
                 self.archive()
             elif action == comment_action:
                 self.modify_comment(pos)
+            elif action == keyframe_action:
+                self.open_in_keyframe()
 
     def open_files(self):
         if not self.variant_id:
@@ -607,6 +614,16 @@ class videos_widget(QtWidgets.QWidget):
     def open_folder(self):
         if self.variant_id is not None:
             path_utils.startfile(assets.get_video_path(self.variant_id))
+
+    def open_in_keyframe(self):
+        items = self.get_selection()
+        software_row = project.get_software_data_by_name(ressources._keyframe_)
+        if items is not None:
+            videos = [item.video_row['file_path'] for item in items]
+            for video in videos:
+                command = launch.build_command(
+                    file_path=video, software_row=software_row, version_id=None)
+                subprocess.Popen(args=shlex.split(command), shell=True)
 
     def archive(self):
         items = self.get_selection()
