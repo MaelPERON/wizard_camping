@@ -352,6 +352,9 @@ def build_command(file_path, software_row, version_id):
     if path_utils.isfile(file_path):
         # Use the file command template
         raw_command = software_row['file_command']
+    elif any(path_utils.isfile(file) for file in file_path.split(';')):
+        # Use the file command template if any of the files in the list exist
+        raw_command = software_row['file_command']
     else:
         # Use the no-file command template
         raw_command = software_row['no_file_command']
