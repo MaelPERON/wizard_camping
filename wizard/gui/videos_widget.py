@@ -581,6 +581,9 @@ class videos_widget(QtWidgets.QWidget):
 
     def open_in_keyframe(self):
         items = self.get_selection()
+        if items is None:
+            return
+
         software_row = project.get_software_data_by_name(ressources._keyframe_)
         if items is not None:
             videos = [item.video_row['file_path'] for item in items]
