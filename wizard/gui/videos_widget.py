@@ -12,6 +12,7 @@ import traceback
 import copy
 import subprocess
 import shlex
+import socket
 
 # Wizard modules
 from wizard.core import launch
@@ -606,11 +607,13 @@ class videos_widget(QtWidgets.QWidget):
         pythonpath = f"{softwares_folder}{os.pathsep}{pythonpath}" if pythonpath else softwares_folder
         env['PYTHONPATH'] = pythonpath
 
-        if items is not None:
-            videos = [item.video_row['file_path'] for item in items]
-            command = launch.build_command(
-                file_path=';'.join(videos), software_row=software_row, version_id=None)
-            subprocess.Popen(args=shlex.split(command), env=env)
+        videos = [item.video_row['file_path'] for item in items]
+        command = launch.build_command(
+            file_path=';'.join(videos), software_row=software_row, version_id=None)
+        if not command:
+            logger.error("Failed to build command for Keyframe Pro.")
+            return
+        subprocess.Popen(args=shlex.split(command), env=env)
 
     def archive(self):
         items = self.get_selection()
