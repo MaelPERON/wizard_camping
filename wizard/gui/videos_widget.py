@@ -593,9 +593,10 @@ class videos_widget(QtWidgets.QWidget):
 
         # Constructing the environment
         softwares_folder = path_utils.clean_path(path_utils.abspath('softwares'))
-        env = {
-            "PYTHONPATH": softwares_folder
-        }
+        env = os.environ.copy()
+        pythonpath = env.get('PYTHONPATH', '')
+        pythonpath = f"{softwares_folder}{os.pathsep}{pythonpath}" if pythonpath else softwares_folder
+        env['PYTHONPATH'] = pythonpath
 
         if items is not None:
             videos = [item.video_row['file_path'] for item in items]
