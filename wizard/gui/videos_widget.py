@@ -586,12 +586,20 @@ class videos_widget(QtWidgets.QWidget):
 
         software_row = project.get_software_data_by_name(ressources._keyframe_)
 
-        # Making sure keyframe is launched before opening files in it
-        base_command = launch.build_command(
-            file_path='', software_row=software_row, version_id=None)
-        subprocess.Popen(args=shlex.split(base_command), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        try:
+            with socket.create_connection(('127.0.0.1', 18181), timeout=0.25):
+                keyframe_is_running = True
+        except (ConnectionRefusedError, TimeoutError):
+            keyframe_is_running = False
 
-        # Constructing the environment
+        if not keyframe_is_running:
+            base_command = launch.build_command(
+                file_path='', software_row=software_row, version_id=None)
+            if not base_command:
+                return
+            app_env = launch.clean_qt_env(os.environ.copy())
+            subprocess.Popen(args=shlex.split(base_command), env=app_env)
+
         softwares_folder = path_utils.clean_path(path_utils.abspath('softwares'))
         env = os.environ.copy()
         pythonpath = env.get('PYTHONPATH', '')
