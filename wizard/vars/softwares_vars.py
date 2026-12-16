@@ -164,6 +164,8 @@ _plugins_path_[_houdini_] = path_utils.clean_path(
     path_utils.abspath(path_utils.join('softwares', 'houdini_wizard')))
 _plugins_path_[_blender_] = path_utils.clean_path(
     path_utils.abspath(path_utils.join('softwares', 'blender_wizard')))
+_plugins_path_[_keyframe_] = path_utils.clean_path(
+    path_utils.abspath(path_utils.join('softwares', 'keyframe_pro')))
 
 # Scripts files
 _scripts_dic_ = dict()
@@ -175,6 +177,8 @@ _scripts_dic_[_blender_] = path_utils.clean_path(path_utils.abspath(
     path_utils.join(_plugins_path_[_blender_], 'startup.py')))
 _scripts_dic_[_houdini_] = path_utils.clean_path(path_utils.abspath(
     path_utils.join(_plugins_path_[_houdini_], 'startup.py')))
+_scripts_dic_[_keyframe_] = path_utils.clean_path(path_utils.abspath(
+    path_utils.join(_plugins_path_[_keyframe_], 'startup.py')))
 
 _batch_scripts_dic_ = dict()
 _batch_scripts_dic_[_maya_] = path_utils.clean_path(path_utils.abspath(
