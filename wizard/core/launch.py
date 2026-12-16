@@ -386,6 +386,15 @@ def build_command(file_path, software_row, version_id):
     return raw_command
 
 
+def clean_qt_env(env):
+    for key in ('QT_PLUGIN_PATH',
+                'QML2_IMPORT_PATH',
+                'QT_AUTO_SCREEN_SCALE_FACTOR',
+                'QT_SCALE_FACTOR'):
+        env.pop(key, None)
+    return env
+
+
 def build_env(work_env_id, software_row, version_id, mode='gui'):
     """
     Builds and configures the environment variables for launching a specific software
@@ -490,18 +499,8 @@ def build_env(work_env_id, software_row, version_id, mode='gui'):
                 python_path_list.remove(path)
         env['PYTHONPATH'] = (';').join(python_path_list)
 
-    # Remove QT-related environment variables
-    if 'QT_PLUGIN_PATH' in env.keys():
-        del env['QT_PLUGIN_PATH']
-    if 'QML2_IMPORT_PATH' in env.keys():
-        del env['QML2_IMPORT_PATH']
-    if 'QT_AUTO_SCREEN_SCALE_FACTOR' in env.keys():
-        del env['QT_AUTO_SCREEN_SCALE_FACTOR']
-    if 'QT_SCALE_FACTOR' in env.keys():
-        del env['QT_SCALE_FACTOR']
-
     # Return the configured environment variables
-    return env
+    return clean_qt_env(env)
 
 
 class software_thread(Thread):
