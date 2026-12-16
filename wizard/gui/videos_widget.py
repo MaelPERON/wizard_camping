@@ -591,6 +591,12 @@ class videos_widget(QtWidgets.QWidget):
             file_path='', software_row=software_row, version_id=None)
         subprocess.Popen(args=shlex.split(base_command), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
+        # Constructing the environment
+        softwares_folder = path_utils.clean_path(path_utils.abspath('softwares'))
+        env = {
+            "PYTHONPATH": softwares_folder
+        }
+
         if items is not None:
             videos = [item.video_row['file_path'] for item in items]
             command = launch.build_command(
