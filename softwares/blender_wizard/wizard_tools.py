@@ -459,6 +459,14 @@ def apply_tags(object_list):
     for obj in all_objects:
         if type(obj) == bpy.types.Collection:
             continue
+
+        obj: bpy.types.Object
+        prop = obj.get('wizardTags', None)
+        if prop is not None and obj.is_property_readonly('["wizardTags"]'):
+            logger.warning(
+                f"Object '{obj.name}' has a read-only 'wizardTags' property. Skipping tag application.")
+            continue
+
         # Add tags directly to the object
         tags = wizard_tags.read_tags(obj.get('wizardTags', ''))
         tags += [f"OBJECT={obj.name}"]

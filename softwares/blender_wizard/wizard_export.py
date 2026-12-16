@@ -94,7 +94,7 @@ def export_fbx(export_GRP_list, export_file, frange):
     return [export_file]
 
 
-def export_blend(export_GRP_list, export_file):
+def export_blend(export_GRP_list, export_file, make_local: bool = False):
     material_assignments = {}
     for export_group in export_GRP_list:
         for obj in wizard_tools.get_all_children(export_group, meshes=1):
@@ -126,8 +126,9 @@ def export_blend(export_GRP_list, export_file):
         bpy.context.scene.world = data_to.worlds[0]
 
     # Make everything local
-    bpy.ops.object.select_all(action='SELECT')
-    bpy.ops.object.make_local(type='ALL')
+    if make_local:
+        bpy.ops.object.select_all(action='SELECT')
+        bpy.ops.object.make_local(type='ALL')
 
     for object_name, assignments in material_assignments.items():
         obj = bpy.data.objects.get(object_name)
