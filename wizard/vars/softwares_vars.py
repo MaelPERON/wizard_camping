@@ -110,7 +110,7 @@ _no_file_command_[
     _houdini_] = f'"{_executable_key_}" waitforui "{_script_key_}" '
 _no_file_command_[
     _blender_] = f'"{_executable_key_}" --python "{_script_key_}"'
-_file_command_[_keyframe_] = f'"{_executable_key_}"'
+_no_file_command_[_keyframe_] = f'"{_executable_key_}"'
 
 _batch_file_command_ = dict()
 _batch_file_command_[
