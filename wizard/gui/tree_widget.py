@@ -10,6 +10,7 @@ import sys
 from PyQt6 import QtWidgets, QtCore, QtGui
 from PyQt6.QtCore import pyqtSignal
 import logging
+import re
 
 # Wizard modules
 from wizard.core import project
@@ -1651,9 +1652,24 @@ class search_thread(QtCore.QThread):
 
     def run(self):
         all_stages = project.get_all_stages()
+        all_assets_groups = project.get_all_assets_groups()
+
         keywords_sets = self.string.split('+')
         for keywords_set in keywords_sets:
-            keywords = keywords_set.split('&')
+            keyword_patterns = []
+            keyword_strings = []
+            for keyword in keywords_set.split('&'):
+                try:
+                    string_pattern = re.sub(r'["\']', re.escape(r'\b'), keyword.strip())
+                    keyword_patterns.append(re.compile(string_pattern, re.IGNORECASE))
+                except re.error as e:
+                    keyword_strings.append(keyword.strip())
+
+            def _all(data):
+                pattern_results = all(pattern.search(data) is not None for pattern in keyword_patterns)
+                string_results = all(string in data for string in keyword_strings)
+                return pattern_results and string_results
+
             for stage_row in all_stages:
 
                 stage_row_cp = copy.deepcopy(stage_row)
@@ -1674,10 +1690,9 @@ class search_thread(QtCore.QThread):
                     data_list.append(str(data_block))
                 data = (' ').join(data_list)
 
-                if all(keyword.upper() in data.upper() for keyword in keywords):
+                if _all(data):
                     self.item_signal.emit(('stage', stage_row['id']))
 
-            all_assets_groups = project.get_all_assets_groups()
             for assets_group_row in all_assets_groups:
 
                 assets_group_row_cp = copy.deepcopy(assets_group_row)
@@ -1694,7 +1709,7 @@ class search_thread(QtCore.QThread):
                     data_list.append(str(data_block))
                 data = (' ').join(data_list)
 
-                if all(keyword.upper() in data.upper() for keyword in keywords):
+                if _all(data):
                     self.item_signal.emit(
                         ('assets_group', assets_group_row['id']))
 
