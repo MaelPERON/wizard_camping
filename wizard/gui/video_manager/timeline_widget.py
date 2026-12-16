@@ -13,6 +13,7 @@ from wizard.core import project
 from wizard.core import repository
 from wizard.core import assets
 from wizard.core import image
+from wizard.core import video
 from wizard.vars import ressources
 
 # Wizard gui modules
@@ -627,6 +628,8 @@ class timeline_viewport(QtWidgets.QGraphicsView):
                 QtGui.QIcon(ressources._tool_update_), 'Update selected')
             remove_selection_action = menu.addAction(
                 QtGui.QIcon(ressources._tool_archive_), 'Remove selected')
+            open_keyframe_action = menu.addAction(
+                QtGui.QIcon(ressources._softwares_icons_dic_[ressources._keyframe_]), 'Open selected in Keyframe Pro')
 
         clear_playlist_action = menu.addAction(
             QtGui.QIcon(ressources._tool_archive_), 'Clear playlist')
@@ -641,6 +644,8 @@ class timeline_viewport(QtWidgets.QGraphicsView):
                 self.update_all()
             elif action == clear_playlist_action:
                 self.clear_playlist()
+            elif action == open_keyframe_action:
+                self.open_selected_in_keyframe()
 
     def update_selected_items_versions(self):
         selected_items = self.get_selected_items()
@@ -883,6 +888,24 @@ class timeline_viewport(QtWidgets.QGraphicsView):
             selected_ids.append(selected_item.video_id)
         self.signal_manager.on_delete.emit(selected_ids)
 
+    def open_selected_in_keyframe(self):
+        selected_items = self.get_selected_items()
+        videos_paths = []
+        for item in selected_items:
+            video_id = getattr(item, 'project_video_id', None)
+            if video_id:
+                video_data = project.get_video_data(video_id)
+                if not video_data:
+                    continue
+
+                file_path = video_data.get("file_path")
+                if not file_path:
+                    continue
+
+                videos_paths.append(file_path)
+
+        video.open_videos_in_keyframe(videos_paths)
+        
     def keyPressEvent(self, event):
         super().keyPressEvent(event)
         if event.key() == QtCore.Qt.Key.Key_Space:
