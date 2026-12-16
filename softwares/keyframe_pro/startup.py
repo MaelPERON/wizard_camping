@@ -47,5 +47,13 @@ if __name__ == "__main__":
         logger.error("Usage: python startup.py <video_file_path>")
         sys.exit(1)
 
-    video_file_path = sys.argv[1]
-    #TODO
+    video_file_list = sys.argv[1].split(';')
+    client = wait_for_keyframe_client(timeout=15.0)
+
+    for file in video_file_list:
+        if not os.path.exists(file):
+            logger.error(f"File does not exist: {file}")
+            continue
+
+        open_video(client, file)
+        logger.info(f"Successfully opened video: {file}")
