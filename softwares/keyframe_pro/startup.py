@@ -1,3 +1,4 @@
+import os
 import sys
 import time
 import logging
@@ -16,6 +17,29 @@ def wait_for_keyframe_client(timeout: float = 15.0) -> KeyframeProClient:
         time.sleep(0.5)
 
     raise TimeoutError("Timed out waiting for Keyframe Pro server to initialize.")
+
+
+def open_video(
+    client: KeyframeProClient,
+    file_path: str,
+    empty_project: bool = False,
+    viewer_index: int = 0,
+):
+    """Open a video by starting a project, importing the media, and assigning it to a viewer."""
+    client.new_project(empty=empty_project)
+    source = client.import_file(file_path=file_path)
+
+    # Extract an ID if import_file returns a dict/object so it can be sent to the viewer
+    source_id = None
+    if isinstance(source, dict):
+        source_id = source.get("id")
+    elif hasattr(source, "id"):
+        source_id = source.id
+
+    if source_id:
+        client.set_active_in_viewer(source_id, viewer_index)
+    return source
+
 
 if __name__ == "__main__":
     # Example usage: python startup.py <video_file_path>
