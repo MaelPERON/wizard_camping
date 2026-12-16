@@ -585,6 +585,12 @@ class videos_widget(QtWidgets.QWidget):
             return
 
         software_row = project.get_software_data_by_name(ressources._keyframe_)
+
+        # Making sure keyframe is launched before opening files in it
+        base_command = launch.build_command(
+            file_path='', software_row=software_row, version_id=None)
+        subprocess.Popen(args=shlex.split(base_command), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
         if items is not None:
             videos = [item.video_row['file_path'] for item in items]
             command = launch.build_command(
