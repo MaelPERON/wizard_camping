@@ -83,6 +83,7 @@ _executable_key_ = '[executable]'
 _file_key_ = '[file]'
 _script_key_ = '[startup_script]'
 _reference_key_ = '[reference]'
+_python_key_ = '[python]'
 
 _file_command_ = dict()
 _file_command_[
@@ -96,7 +97,7 @@ _file_command_[
     _houdini_] = f'"{_executable_key_}" "{_file_key_}" waitforui "{_script_key_}" '
 _file_command_[
     _blender_] = f'"{_executable_key_}" "{_file_key_}" --python "{_script_key_}"'
-_file_command_[_keyframe_] = f'"{_executable_key_}" "{_file_key_}"'
+_file_command_[_keyframe_] = f'"{_python_key_}" "{_script_key_}" "{_file_key_}"'
 
 _no_file_command_ = dict()
 _no_file_command_[_maya_] = f'"{_executable_key_}" -script "{_script_key_}"'
