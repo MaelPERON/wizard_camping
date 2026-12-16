@@ -361,6 +361,7 @@ def build_command(file_path, software_row, version_id):
     raw_command = raw_command.replace(
         softwares_vars._executable_key_, software_path)
     raw_command = raw_command.replace(softwares_vars._file_key_, file_path)
+    raw_command = raw_command.replace(softwares_vars._python_key_, sys.executable)
 
     # Handle specific launch requirements for Substance Painter
     if software_row['name'] == softwares_vars._substance_painter_:
