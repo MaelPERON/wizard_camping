@@ -324,58 +324,19 @@ def library_override(collection_name):
 
 def fix_library_names():
     for lib in bpy.data.libraries:
-        print(f"Processing library: {lib.name}")
-
-        # 1) Try to find a collection that contains an object whose .library is this lib
-        found_collection = None
-        for collection in bpy.data.collections:
-            # snapshot to avoid iterator invalidation
-            for o in list(collection.all_objects):
-                if getattr(o, 'library', None) == lib:
-                    found_collection = collection
-                    break
-            if found_collection:
-                break
-
-        print(f"Initial collection: {found_collection.name if found_collection else 'None'}")
-
-        # Traverse up the collection hierarchy to find non-linked parent
-        def find_parent_collection(target_collection):
-            """Find the direct parent collection of target_collection"""
-            # compare by object identity, not name: different libraries can
-            # link in same-named collections (e.g. a shading file embedding
-            # its own copy of 'MODELING'), and name matching would wrongly
-            # hop into that unrelated hierarchy
-            for collection in bpy.data.collections:
-                for child in collection.children:
-                    if child == target_collection:
-                        return collection
-            # Check scene collection as well
-            for child in bpy.context.scene.collection.children:
-                if child == target_collection:
-                    return bpy.context.scene.collection
-            return None
-        
-        current_collection = found_collection
-        while current_collection and (getattr(current_collection, "library", None) or getattr(current_collection, "override_library", None)):
-            parent_collection = find_parent_collection(current_collection)
-            print(f"Current collection: {current_collection.name}, Parent collection: {parent_collection.name if parent_collection else 'None'}")
-            if parent_collection is None:
-                break
-            current_collection = parent_collection
-        
-        # Rename the library with the namespace (collection name)
-        if current_collection and not getattr(current_collection, "library", None):
-            print(f"Renaming library {lib.name} to {current_collection.name}")
-            lib.name = current_collection.name
-        else:
-            print(f"No suitable collection found for library: {lib.name}")
+        true_name = re.sub(r'(.*)\.\d+', r'\1', lib.name)
+        if true_name != lib.name and bpy.data.libraries.get(true_name) is None:
+            lib.name = true_name
 
 def update_blend(file_path, namespace):
-    # namespace is already known precisely (it comes straight from the wizard
-    # database), so there's no need to reverse-engineer it via fix_library_names():
-    # that heuristic can't reliably tell apart the real namespace collection from
-    # an unrelated embedded/nested copy of the same hierarchy in another lookdev file
+    # namespace is known, but we still call fix_library_names() to ensure that any other libraries with numeric suffixes are renamed to their true names, preventing potential conflicts
+    # and missed references when updating the library.
+    # But, we don't rely on it to find the library for the given namespace; we look it up directly by name.
+    # While not strictly necessary, this helps maintain a clean library naming state in the Blender file, without
+    # renaming libraries with already correct names. It also avoids potential issues with libraries that already have the correct name
+    # but are not the one we want to update.
+    # PS: Later improvements could include a more robust mapping of namespaces to library (using types.Library.file_path for example)
+    fix_library_names()
     try:
         lib = bpy.data.libraries[namespace]
         if lib.filepath == file_path:
