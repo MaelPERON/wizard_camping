@@ -15,7 +15,6 @@ import shlex
 import socket
 
 # Wizard modules
-from wizard.core import launch
 from wizard.core import assets
 from wizard.core import user
 from wizard.core import project
@@ -585,35 +584,8 @@ class videos_widget(QtWidgets.QWidget):
         if items is None:
             return
 
-        software_row = project.get_software_data_by_name(ressources._keyframe_)
-
-        try:
-            with socket.create_connection(('127.0.0.1', 18181), timeout=0.25):
-                keyframe_is_running = True
-        except (ConnectionRefusedError, TimeoutError):
-            keyframe_is_running = False
-
-        if not keyframe_is_running:
-            base_command = launch.build_command(
-                file_path='', software_row=software_row, version_id=None)
-            if not base_command:
-                return
-            app_env = launch.clean_qt_env(os.environ.copy())
-            subprocess.Popen(args=shlex.split(base_command), env=app_env)
-
-        softwares_folder = path_utils.clean_path(path_utils.abspath('softwares'))
-        env = os.environ.copy()
-        pythonpath = env.get('PYTHONPATH', '')
-        pythonpath = f"{softwares_folder}{os.pathsep}{pythonpath}" if pythonpath else softwares_folder
-        env['PYTHONPATH'] = pythonpath
-
         videos = [item.video_row['file_path'] for item in items]
-        command = launch.build_command(
-            file_path=';'.join(videos), software_row=software_row, version_id=None)
-        if not command:
-            logger.error("Failed to build command for Keyframe Pro.")
-            return
-        subprocess.Popen(args=shlex.split(command), env=env)
+        video.open_videos_in_keyframe(videos)
 
     def archive(self):
         items = self.get_selection()
