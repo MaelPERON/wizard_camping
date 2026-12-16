@@ -1,8 +1,11 @@
 'last':
   update_list:
   - !!python/tuple
-    - INFO
+    - Update
     - Wizard Camping (26w47b)
+  - !!python/tuple
+    - Update
+    - Wizard Camping (26w51a)
   time: 1795742184.935842
 '6.0.0.420':
   update_list:
