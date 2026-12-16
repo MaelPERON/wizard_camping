@@ -26,7 +26,8 @@ def open_video(
     viewer_index: int = 0,
 ):
     """Open a video by starting a project, importing the media, and assigning it to a viewer."""
-    client.new_project(empty=empty_project)
+    if empty_project:
+        client.new_project(empty=True)
     source = client.import_file(file_path=file_path)
 
     # Extract an ID if import_file returns a dict/object so it can be sent to the viewer
