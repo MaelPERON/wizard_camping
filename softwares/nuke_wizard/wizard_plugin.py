@@ -15,6 +15,7 @@ from nuke_wizard import wizard_tools
 from nuke_wizard import wizard_reference
 from nuke_wizard.export import compositing
 from nuke_wizard.export import custom
+from nuke_wizard.export import texturing
 
 logger = logging.getLogger(__name__)
 
@@ -27,6 +28,8 @@ def export(prepare_only=False):
     stage_name = os.environ['wizard_stage_name']
     if stage_name == 'compositing':
         compositing.invoke_settings_widget(prepare_only=prepare_only)
+    elif stage_name == 'texturing':
+        texturing.main(frange=[0,0], prepare_only=prepare_only)
     elif stage_name == 'custom':
         custom.main()
     else:

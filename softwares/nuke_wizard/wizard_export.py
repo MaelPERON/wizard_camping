@@ -25,11 +25,19 @@ def export(stage_name, export_name, exported_string_asset, frange=[0, 0], custom
         else:
             work_env_id = int(os.environ['wizard_work_env_id'])
 
-        if wizard_communicate.get_export_format(work_env_id) == 'exr':
+        export_format = wizard_communicate.get_export_format(work_env_id)
+
+        if stage_name == "texturing":
             export_dir = wizard_communicate.request_render(int(os.environ['wizard_version_id']),
-                                                           work_env_id,
-                                                           export_name,
-                                                           comment=comment)
+                                                            work_env_id,
+                                                            export_name,
+                                                            comment=comment)
+            export_texturing(export_dir, frange, export_format, prepare_only)
+        elif export_format == 'exr':
+            export_dir = wizard_communicate.request_render(int(os.environ['wizard_version_id']),
+                                                            work_env_id,
+                                                            export_name,
+                                                            comment=comment)
             export_exr(export_dir, frange, prepare_only)
         else:
             export_file = wizard_communicate.request_export(work_env_id,
@@ -77,6 +85,40 @@ def export_exr(export_dir, frange, prepare_only=False):
         nuke.execute(render_node_name, frange[0], frange[1], 1)
     else:
         logger.warning(f"{render_node_name} not found")
+
+
+def export_texturing(export_dir, frange, format, prepare_only=False):
+    render_nodes = []
+    for node in nuke.allNodes():
+        if node.Class() == 'Write':
+            if node['name'].value().startswith('wizard_export_'):
+                render_nodes.append(node)
+
+    if not render_nodes:
+        logger.warning("No render nodes found for texturing export")
+        return
+
+    file_prefix = f"{os.environ['wizard_category_name']}_{os.environ['wizard_asset_name']}"
+    for node in render_nodes:
+        node: nuke.Node
+
+        # Get file path
+        map_name = node['name'].value().replace("wizard_export_", "")
+        file_name = f"{file_prefix}_{map_name.title()}.1001.{format}"
+        file = f"{export_dir}/{file_name}"
+
+        # Set the file path for the render node
+        node['first'].setValue(frange[0])
+        node['last'].setValue(frange[1])
+        node['file'].setValue(file)
+        node['use_limit'].setValue(True)
+        node.knob('afterFrameRender')
+        if prepare_only:
+            continue
+        nuke.execute(node.name(), frange[0], frange[1], 1)
+
+    if prepare_only:
+        logger.info(f"Prepared texturing export to {export_dir}")
 
 
 def reopen(scene):
