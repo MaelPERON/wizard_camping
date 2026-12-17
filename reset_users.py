@@ -1,7 +1,7 @@
 from wizard.core import repository
 from wizard.core import db_utils
 users = repository.get_user_names_list()
-repository.init_artefacts_stock()
+repository.init_artefacts_inventory()
 for user in users:
     repository.modify_user_xp(user, 0)
     repository.modify_user_total_xp(user, 0)

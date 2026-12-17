@@ -120,7 +120,8 @@ def buy_artefact(artefact_name):
         return
 
     # Verify if the user has enough coins to purchase the artefact
-    if game_vars.artefacts_dic[artefact_name]['price'] > user_row['coins']:
+    price = repository.get_artefact_price(artefact_name)
+    if not price or price < 0 or price > user_row['coins']:
         logger.warning(
             f'Not enough coins to buy this artefact : {artefact_name}')
         return
@@ -142,7 +143,7 @@ def buy_artefact(artefact_name):
     # Deduct the artefact's price from the user's coins
     repository.remove_artefact_stock(artefact_name)
     repository.modify_user_coins(environment.get_user(
-    ), user_row['coins']-game_vars.artefacts_dic[artefact_name]['price'])
+    ), user_row['coins']-price)
 
     # Return success
     return 1

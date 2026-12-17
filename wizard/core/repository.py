@@ -1669,7 +1669,7 @@ def get_all_artefacts_stocks(column='*'):
     return db_utils.get_rows('repository', 'artefacts', column)
 
 
-def init_artefacts_stock():
+def init_artefacts_inventory():
     """
     Initializes the artefacts stock in the repository.
 
@@ -1677,7 +1677,8 @@ def init_artefacts_stock():
     If no artefacts are found, it initializes an empty list. It then iterates
     through the artefacts defined in the `game_vars.artefacts_dic` dictionary.
     For each artefact not already present in the repository, it creates a new
-    row in the 'repository' table with the artefact name and its stock value.
+    row in the 'repository' table with the artefact name, its stock value and 
+    its price.
 
     Dependencies:
         - `get_all_artefacts_stocks`: Function to fetch all artefact stocks.
@@ -1699,9 +1700,11 @@ def init_artefacts_stock():
             db_utils.create_row('repository',
                                 'artefacts',
                                 ('artefact',
-                                    'stock'),
+                                    'stock',
+                                    'price'),
                                 (artefact,
-                                    game_vars.artefacts_dic[artefact]['stock']))
+                                    game_vars.artefacts_dic[artefact]['stock'],
+                                    game_vars.artefacts_dic[artefact]['price']))
 
 
 def get_artefact_stock(artefact):
@@ -1721,6 +1724,28 @@ def get_artefact_stock(artefact):
                                                     'artefacts',
                                                     ('artefact', artefact),
                                                     'stock')
+    if artefact_rows is None or len(artefact_rows) < 1:
+        logger.error(f"Artefact {artefact} not found")
+        return
+    return artefact_rows[0]
+
+def get_artefact_price(artefact):
+    """
+    Retrieves the price information for a given artefact from the repository.
+
+    Args:
+        artefact (str): The name or identifier of the artefact to look up.
+
+    Returns:
+        Any: The price information of the artefact if found, otherwise None.
+
+    Logs:
+        Logs an error message if the artefact is not found in the repository.
+    """
+    artefact_rows = db_utils.get_row_by_column_data('repository',
+                                                    'artefacts',
+                                                    ('artefact', artefact),
+                                                    'price')
     if artefact_rows is None or len(artefact_rows) < 1:
         logger.error(f"Artefact {artefact} not found")
         return
@@ -1811,7 +1836,7 @@ def init_repository(admin_password, admin_email):
     """
     create_admin_user(admin_password, admin_email)
     init_quotes()
-    init_artefacts_stock()
+    init_artefacts_inventory()
     return 1
 
 
