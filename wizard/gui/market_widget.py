@@ -126,6 +126,14 @@ class artefact_item(QtWidgets.QFrame):
 
         self.main_layout.addWidget(self.artefact_icon_widget)
 
+        self.discount_label = QtWidgets.QLabel(self.discount)
+        self.discount_label.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
+        self.discount_label.setVisible(self.artefact_dic["discount"] != 1)
+        self.artefact_icon_layout.addWidget(
+            self.discount_label, 0, 0,
+            QtCore.Qt.AlignmentFlag.AlignBottom |
+            QtCore.Qt.AlignmentFlag.AlignRight)
+
         self.content_widget = QtWidgets.QWidget()
         self.content_layout = QtWidgets.QVBoxLayout()
         self.content_widget.setSizePolicy(
@@ -155,12 +163,6 @@ class artefact_item(QtWidgets.QFrame):
         self.stock_label = QtWidgets.QLabel()
         self.stock_label.setObjectName('bold_label')
         self.content_layout.addWidget(self.stock_label)
-
-        self.discount_label = QtWidgets.QLabel()
-        self.discount_label.setObjectName('red_label')
-        self.discount_label.setText(self.discount)
-        self.discount_label.setVisible(self.artefact_dic["discount"] != 1)
-        self.content_layout.addWidget(self.discount_label)
 
         self.content_layout.addSpacerItem(QtWidgets.QSpacerItem(
             0, 0, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Expanding))
