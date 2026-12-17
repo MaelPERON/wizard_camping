@@ -940,6 +940,7 @@ class user:
             self.prefs_dic[user_vars._reference_settings_]['auto_update_default'] = False
 
             self.prefs_dic[user_vars._show_splash_screen_] = True
+            self.prefs_dic[user_vars._theme_style_] = user_vars._theme_christmas_
             self.prefs_dic[user_vars._user_build_] = None
             self.prefs_dic[user_vars._widgets_pos_] = dict()
             self.write_prefs_dic()
