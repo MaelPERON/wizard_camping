@@ -605,3 +605,12 @@ _priority_icons_list_ = dict()
 _priority_icons_list_['normal'] = ''
 _priority_icons_list_['high'] = _important_icon_
 _priority_icons_list_['urgent'] = _urgent_icon_
+
+# Themes
+_themes_ = dict()
+_theme_default_ = 'default'
+_themes_[_theme_default_] = path_utils.clean_path(
+    path_utils.abspath(path_utils.join('ressources', 'stylesheet.css')))
+_theme_christmas_ = 'christmas'
+_themes_[_theme_christmas_] = path_utils.clean_path(
+    path_utils.abspath(path_utils.join('ressources', 'stylesheet_christmas.css')))

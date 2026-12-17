@@ -51,15 +51,6 @@ _script_path_ = path_utils.join(_user_path_, 'script')
 _icons_path_ = path_utils.join(_user_path_, 'icons')
 _session_file_ = path_utils.join(_script_path_, 'session.py')
 
-# User themes
-_themes_ = dict()
-_theme_default_ = 'default'
-_themes_[_theme_default_] = path_utils.clean_path(
-    path_utils.abspath(path_utils.join('ressources', 'stylesheet.css')))
-_theme_christmas_ = 'christmas'
-_themes_[_theme_christmas_] = path_utils.clean_path(
-    path_utils.abspath(path_utils.join('ressources', 'stylesheet_christmas.css')))
-
 # Dictionary keys
 _user_ = 'user'
 _repository_ = 'repository'
