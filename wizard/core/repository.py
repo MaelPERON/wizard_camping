@@ -1729,6 +1729,28 @@ def get_artefact_stock(artefact):
         return
     return artefact_rows[0]
 
+def get_artefact_price(artefact):
+    """
+    Retrieves the price information for a given artefact from the repository.
+
+    Args:
+        artefact (str): The name or identifier of the artefact to look up.
+
+    Returns:
+        Any: The price information of the artefact if found, otherwise None.
+
+    Logs:
+        Logs an error message if the artefact is not found in the repository.
+    """
+    artefact_rows = db_utils.get_row_by_column_data('repository',
+                                                    'artefacts',
+                                                    ('artefact', artefact),
+                                                    'price')
+    if artefact_rows is None or len(artefact_rows) < 1:
+        logger.error(f"Artefact {artefact} not found")
+        return
+    return artefact_rows[0]
+
 
 def remove_artefact_stock(artefact):
     """
