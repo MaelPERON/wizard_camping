@@ -919,6 +919,10 @@ QTableView::item:selected:!active{
 	background-color: #8d5152;
 }
 
+#original_price_label{
+	color: rgba(255,255,255,110);
+}
+
 #orange_label{
 	color: #f79360;
 }

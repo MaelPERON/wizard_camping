@@ -182,11 +182,36 @@ class artefact_item(QtWidgets.QFrame):
         self.button_layout.addSpacerItem(QtWidgets.QSpacerItem(
             0, 0, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Fixed))
 
-        self.buy_button = QtWidgets.QPushButton(
-            f"{self.artefact_dic['price']} | Buy")
-        self.buy_button.setStyleSheet('padding:2px')
-        self.buy_button.setIcon(QtGui.QIcon(ressources._coin_icon_))
-        self.buy_button.setIconSize(QtCore.QSize(18, 18))
+        self.buy_button = QtWidgets.QPushButton()
+        self.buy_button.setStyleSheet('padding:0px')
+        self.buy_button_layout = QtWidgets.QHBoxLayout()
+        self.buy_button_layout.setContentsMargins(2, 2, 2, 2)
+        self.buy_button.setLayout(self.buy_button_layout)
+        
+        has_discount = self.artefact_dic["discount"] != 1
+        self.original_price_label = QtWidgets.QLabel(
+            str(self.artefact_dic['price']))
+        original_price_font = self.original_price_label.font()
+        original_price_font.setStrikeOut(True)
+        self.original_price_label.setFont(original_price_font)
+        self.original_price_label.setObjectName('original_price_label')
+        self.original_price_label.setVisible(has_discount)
+        self.buy_button_layout.addWidget(self.original_price_label)
+
+        discounted_price = round(
+            self.artefact_dic['price'] * self.artefact_dic["discount"])
+        self.discounted_price_label = QtWidgets.QLabel(str(discounted_price))
+        self.discounted_price_label.setObjectName('bold_label')
+        self.buy_button_layout.addWidget(self.discounted_price_label)
+
+        self.coin_icon_label = QtWidgets.QLabel()
+        self.coin_icon_label.setPixmap(
+            QtGui.QIcon(ressources._coin_icon_).pixmap(18))
+        self.buy_button_layout.addWidget(self.coin_icon_label)
+
+        self.buy_button.setMinimumSize(
+            self.buy_button_layout.sizeHint() + QtCore.QSize(8, 8))
+
         self.button_layout.addWidget(self.buy_button)
 
     def connect_functions(self):
