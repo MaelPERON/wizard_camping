@@ -15,6 +15,7 @@ from wizard.core import project
 from wizard.core import user
 from wizard.core import assets
 from wizard.core import ffmpeg_utils
+from wizard.core import video
 from wizard.vars import ressources
 from wizard.vars import user_vars
 
@@ -191,6 +192,8 @@ class video_player_widget(QtWidgets.QFrame):
             QtGui.QIcon(ressources._tool_add_), "New playlist")
         self.export_video_file_action = self.playlist_action.addAction(
             QtGui.QIcon(ressources._tool_batch_publish_), "Export video")
+        self.send_videos_to_keyframe_action = self.playlist_action.addAction(
+            QtGui.QIcon(ressources._softwares_icons_dic_[ressources._keyframe_]), "Send videos to Keyframe Pro")
 
         self.playlist_widget = QtWidgets.QFrame()
         self.playlist_layout = QtWidgets.QHBoxLayout()
@@ -285,6 +288,8 @@ class video_player_widget(QtWidgets.QFrame):
         self.save_as_new_playlist_action.triggered.connect(
             self.save_as_new_playlist)
         self.export_video_file_action.triggered.connect(self.export_video_file)
+        self.send_videos_to_keyframe_action.triggered.connect(
+            self.send_playlist_videos_to_keyframe)
 
     def replace_current_video(self, project_video_id):
         self.timeline_widget.replace_current_video(project_video_id)
@@ -423,6 +428,51 @@ class video_player_widget(QtWidgets.QFrame):
         logger.info("Loading playlist")
         self.set_info("Loading playlist")
 
+    def send_playlist_videos_to_keyframe(self):
+        playlist_id = self.current_playlist
+        if not playlist_id:
+            logger.warning("No playlist loaded")
+            self.set_info("No playlist loaded", 2)
+            return
+
+        playlist_data = project.get_playlist_data(playlist_id)
+        if not playlist_data:
+            logger.warning("Playlist data not found")
+            return
+
+        try:
+            playlist_videos_data = json.loads(playlist_data['data'])
+        except json.JSONDecodeError as e:
+            logger.error(f"Error decoding playlist data: {e}")
+            return
+
+        videos_paths = []
+
+        for video_string_id, video_data in playlist_videos_data.items():
+            project_video_id = video_data.get('project_video_id')
+            if not project_video_id:
+                logger.warning(
+                    f"No project video ID found for video {video_string_id}")
+                continue
+
+            video_row = project.get_video_data(project_video_id)
+            if not video_row:
+                logger.warning(
+                    f"No video data found for project video ID {project_video_id}")
+                continue
+
+            video_file_path = video_row.get('file_path')
+            if not path_utils.isfile(video_file_path):
+                logger.warning(
+                    f"Video file does not exist: {video_file_path}")
+                continue
+
+            logger.debug(f"Sending video to Keyframe Pro: {video_file_path}")
+            videos_paths.append(video_file_path)
+
+        logger.info(f"Opening videos in Keyframe Pro: {videos_paths}")
+        # TODO: create timeline in keyframe with the playlist name (self.current_playlist_name)
+        video.open_videos_in_keyframe(videos_paths)
 
 class preferences_widget(QtWidgets.QDialog):
     def __init__(self, fps, resolution, parent=None):

@@ -35,6 +35,9 @@ import shutil
 from PIL import Image, ImageFont, ImageDraw
 import re
 import typing
+import socket
+import shlex
+import subprocess
 
 # Wizard modules
 from wizard.core import assets
@@ -44,6 +47,8 @@ from wizard.core import environment
 from wizard.core import image
 from wizard.core import tools
 from wizard.core import ocio_utils
+from wizard.core import launch
+from wizard.vars import ressources
 
 logger = logging.getLogger(__name__)
 
@@ -316,3 +321,37 @@ def import_video(variant_id, video_path, comment="", analyse_comment=None):
     generate_thumbnail(dest_path, thumbnail_path, "middle_frame")
 
     return video_id
+
+
+def open_videos_in_keyframe(file_paths: list[str]):
+    software_row = project.get_software_data_by_name(ressources._keyframe_)
+    
+    try:
+        with socket.create_connection(('127.0.0.1', 18181), timeout=0.25):
+            keyframe_is_running = True
+    except (ConnectionRefusedError, TimeoutError):
+        keyframe_is_running = False
+
+    if not keyframe_is_running:
+        base_command = launch.build_command(
+            file_path='', software_row=software_row, version_id=None)
+        if not base_command:
+            return
+        app_env = launch.clean_qt_env(os.environ.copy())
+        subprocess.Popen(args=shlex.split(base_command), env=app_env)
+
+    softwares_folder = path_utils.clean_path(path_utils.abspath('softwares'))
+    env = os.environ.copy()
+    pythonpath = env.get('PYTHONPATH', '')
+    pythonpath = f"{softwares_folder}{os.pathsep}{pythonpath}" if pythonpath else softwares_folder
+    env['PYTHONPATH'] = pythonpath
+
+    # Build the command to open the videos in Keyframe Pro
+    # It does not check whether the files exist or not, as Keyframe Pro will handle that
+    # UX Improvement: check if the files exist and logging a warning if they don't
+    command = launch.build_command(
+        file_path=';'.join(file_paths), software_row=software_row, version_id=None)
+    if not command:
+        logger.error("Failed to build command for Keyframe Pro.")
+        return
+    subprocess.Popen(args=shlex.split(command), env=env)

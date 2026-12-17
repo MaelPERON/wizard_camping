@@ -83,6 +83,7 @@ _executable_key_ = '[executable]'
 _file_key_ = '[file]'
 _script_key_ = '[startup_script]'
 _reference_key_ = '[reference]'
+_python_key_ = '[python]'
 
 _file_command_ = dict()
 _file_command_[
@@ -97,7 +98,7 @@ _file_command_[
     _houdini_] = f'"{_executable_key_}" "{_file_key_}" waitforui "{_script_key_}" '
 _file_command_[
     _blender_] = f'"{_executable_key_}" "{_file_key_}" --python "{_script_key_}"'
-_file_command_[_keyframe_] = f'"{_executable_key_}" "{_file_key_}"'
+_file_command_[_keyframe_] = f'"{_python_key_}" "{_script_key_}" "{_file_key_}"'
 
 _no_file_command_ = dict()
 _no_file_command_[_maya_] = f'"{_executable_key_}" -script "{_script_key_}"'
@@ -111,7 +112,7 @@ _no_file_command_[
     _houdini_] = f'"{_executable_key_}" waitforui "{_script_key_}" '
 _no_file_command_[
     _blender_] = f'"{_executable_key_}" --python "{_script_key_}"'
-_file_command_[_keyframe_] = f'"{_executable_key_}"'
+_no_file_command_[_keyframe_] = f'"{_executable_key_}"'
 
 _batch_file_command_ = dict()
 _batch_file_command_[
@@ -168,6 +169,8 @@ _plugins_path_[_houdini_] = path_utils.clean_path(
     path_utils.abspath(path_utils.join('softwares', 'houdini_wizard')))
 _plugins_path_[_blender_] = path_utils.clean_path(
     path_utils.abspath(path_utils.join('softwares', 'blender_wizard')))
+_plugins_path_[_keyframe_] = path_utils.clean_path(
+    path_utils.abspath(path_utils.join('softwares', 'keyframe_pro')))
 
 # Scripts files
 _scripts_dic_ = dict()
@@ -179,6 +182,8 @@ _scripts_dic_[_blender_] = path_utils.clean_path(path_utils.abspath(
     path_utils.join(_plugins_path_[_blender_], 'startup.py')))
 _scripts_dic_[_houdini_] = path_utils.clean_path(path_utils.abspath(
     path_utils.join(_plugins_path_[_houdini_], 'startup.py')))
+_scripts_dic_[_keyframe_] = path_utils.clean_path(path_utils.abspath(
+    path_utils.join(_plugins_path_[_keyframe_], 'startup.py')))
 
 _batch_scripts_dic_ = dict()
 _batch_scripts_dic_[_maya_] = path_utils.clean_path(path_utils.abspath(
@@ -201,3 +206,4 @@ _hooks_files_[_guerilla_render_] = 'guerilla_render_hook.py'
 _hooks_files_[_houdini_] = 'houdini_hook.py'
 _hooks_files_[_nuke_] = 'nuke_hook.py'
 _hooks_files_[_wizard_] = 'wizard_hook.py'
+_hooks_files_[_keyframe_] = 'keyframe_hook.py'

@@ -12,9 +12,9 @@ import traceback
 import copy
 import subprocess
 import shlex
+import socket
 
 # Wizard modules
-from wizard.core import launch
 from wizard.core import assets
 from wizard.core import user
 from wizard.core import project
@@ -617,13 +617,11 @@ class videos_widget(QtWidgets.QWidget):
 
     def open_in_keyframe(self):
         items = self.get_selection()
-        software_row = project.get_software_data_by_name(ressources._keyframe_)
-        if items is not None:
-            videos = [item.video_row['file_path'] for item in items]
-            for video in videos:
-                command = launch.build_command(
-                    file_path=video, software_row=software_row, version_id=None)
-                subprocess.Popen(args=shlex.split(command), shell=True)
+        if items is None:
+            return
+
+        videos = [item.video_row['file_path'] for item in items]
+        video.open_videos_in_keyframe(videos)
 
     def archive(self):
         items = self.get_selection()

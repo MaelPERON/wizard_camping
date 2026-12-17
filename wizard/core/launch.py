@@ -355,6 +355,9 @@ def build_command(file_path, software_row, version_id):
     if path_utils.isfile(file_path):
         # Use the file command template
         raw_command = software_row['file_command']
+    elif any(path_utils.isfile(file) for file in file_path.split(';')):
+        # Use the file command template if any of the files in the list exist
+        raw_command = software_row['file_command']
     else:
         # Use the no-file command template
         raw_command = software_row['no_file_command']
@@ -364,6 +367,7 @@ def build_command(file_path, software_row, version_id):
     raw_command = raw_command.replace(
         softwares_vars._executable_key_, software_path)
     raw_command = raw_command.replace(softwares_vars._file_key_, file_path)
+    raw_command = raw_command.replace(softwares_vars._python_key_, sys.executable)
 
     # Handle specific launch requirements for Substance Painter
     if software_row['name'] == softwares_vars._substance_painter_:
@@ -386,6 +390,15 @@ def build_command(file_path, software_row, version_id):
 
     # Return the constructed command string
     return raw_command
+
+
+def clean_qt_env(env):
+    for key in ('QT_PLUGIN_PATH',
+                'QML2_IMPORT_PATH',
+                'QT_AUTO_SCREEN_SCALE_FACTOR',
+                'QT_SCALE_FACTOR'):
+        env.pop(key, None)
+    return env
 
 
 def build_env(work_env_id, software_row, version_id, mode='gui'):
@@ -508,18 +521,8 @@ def build_env(work_env_id, software_row, version_id, mode='gui'):
                 python_path_list.remove(path)
         env['PYTHONPATH'] = (';').join(python_path_list)
 
-    # Remove QT-related environment variables
-    if 'QT_PLUGIN_PATH' in env.keys():
-        del env['QT_PLUGIN_PATH']
-    if 'QML2_IMPORT_PATH' in env.keys():
-        del env['QML2_IMPORT_PATH']
-    if 'QT_AUTO_SCREEN_SCALE_FACTOR' in env.keys():
-        del env['QT_AUTO_SCREEN_SCALE_FACTOR']
-    if 'QT_SCALE_FACTOR' in env.keys():
-        del env['QT_SCALE_FACTOR']
-
     # Return the configured environment variables
-    return env
+    return clean_qt_env(env)
 
 
 class software_thread(Thread):
