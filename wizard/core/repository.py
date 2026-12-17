@@ -1669,7 +1669,7 @@ def get_all_artefacts_stocks(column='*'):
     return db_utils.get_rows('repository', 'artefacts', column)
 
 
-def init_artefacts_stock():
+def init_artefacts_inventory():
     """
     Initializes the artefacts stock in the repository.
 
@@ -1836,7 +1836,7 @@ def init_repository(admin_password, admin_email):
     """
     create_admin_user(admin_password, admin_email)
     init_quotes()
-    init_artefacts_stock()
+    init_artefacts_inventory()
     return 1
 
 
