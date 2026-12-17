@@ -1677,7 +1677,8 @@ def init_artefacts_stock():
     If no artefacts are found, it initializes an empty list. It then iterates
     through the artefacts defined in the `game_vars.artefacts_dic` dictionary.
     For each artefact not already present in the repository, it creates a new
-    row in the 'repository' table with the artefact name and its stock value.
+    row in the 'repository' table with the artefact name, its stock value and 
+    its price.
 
     Dependencies:
         - `get_all_artefacts_stocks`: Function to fetch all artefact stocks.
@@ -1699,9 +1700,11 @@ def init_artefacts_stock():
             db_utils.create_row('repository',
                                 'artefacts',
                                 ('artefact',
-                                    'stock'),
+                                    'stock',
+                                    'price'),
                                 (artefact,
-                                    game_vars.artefacts_dic[artefact]['stock']))
+                                    game_vars.artefacts_dic[artefact]['stock'],
+                                    game_vars.artefacts_dic[artefact]['price']))
 
 
 def get_artefact_stock(artefact):
