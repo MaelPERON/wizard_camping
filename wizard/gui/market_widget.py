@@ -229,9 +229,10 @@ class artefact_item(QtWidgets.QFrame):
     def update_buy_button(self, coins):
         if coins >= self.artefact_dic['price']:
             self.buy_button.setEnabled(True)
-            self.buy_button.setStyleSheet('padding:2px')
+            self.buy_button.setStyleSheet('padding:0px')
         else:
             self.buy_button.setEnabled(False)
+            self.buy_button.setStyleSheet('color:gray;padding:0px')
         self.update_discount_tag()
 
     def update_discount_tag(self):
