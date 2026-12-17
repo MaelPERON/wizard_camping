@@ -64,7 +64,7 @@ _keyframe_ = 'keyframe_pro'
 _available_icons_list_ = []
 
 _ressources_path_ = path_utils.abspath('ressources')
-_default_stylesheet_ = path_utils.join(_ressources_path_, 'stylesheet.css')
+_default_stylesheet_ = path_utils.join(_ressources_path_, 'stylesheet_christmas.css')
 _icons_path_ = path_utils.abspath('ressources/icons')
 _default_script_shelf_icon_ = path_utils.join(_icons_path_, 'shelf_script.png')
 _running_gif_ = path_utils.join(_icons_path_, 'running.gif')
