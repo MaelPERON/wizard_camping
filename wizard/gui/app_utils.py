@@ -23,6 +23,7 @@ from wizard.core import tools
 from wizard.core import create_project
 from wizard.core import path_utils
 from wizard.vars import ressources
+from wizard.vars import user_vars
 
 # Wizard gui modules
 from wizard.gui import warning_tooltip
@@ -33,6 +34,21 @@ from wizard.gui import user_log_widget
 from wizard.gui import project_manager_widget
 
 logger = logging.getLogger(__name__)
+
+
+def apply_stylesheet(app: QtWidgets.QApplication):
+    stylesheet_path = ressources._default_stylesheet_
+
+    user_prefs = user.user().prefs_dic
+    user_stylesheet = user_prefs.get(user_vars._theme_style_, None)
+
+    if user_stylesheet:
+        path = ressources._themes_.get(user_stylesheet, None)
+        if path and os.path.isfile(path):
+            stylesheet_path = path
+
+    with open(stylesheet_path, 'r') as f:
+        app.setStyleSheet(f.read())
 
 
 def get_app():
@@ -69,8 +85,7 @@ def get_app():
     QtGui.QFontDatabase.addApplicationFont("ressources/fonts/Roboto-Thin.ttf")
     QtGui.QFontDatabase.addApplicationFont(
         "ressources/fonts/Roboto-ThinItalic.ttf")
-    with open(ressources._stylesheet_, 'r') as f:
-        app.setStyleSheet(f.read())
+    apply_stylesheet(app)
     QtCore.qInstallMessageHandler(customQtMsgHandler)
     return app
 
