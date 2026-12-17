@@ -69,7 +69,7 @@ def get_app():
     QtGui.QFontDatabase.addApplicationFont("ressources/fonts/Roboto-Thin.ttf")
     QtGui.QFontDatabase.addApplicationFont(
         "ressources/fonts/Roboto-ThinItalic.ttf")
-    with open(ressources._stylesheet_, 'r') as f:
+    with open(ressources._default_stylesheet_, 'r') as f:
         app.setStyleSheet(f.read())
     QtCore.qInstallMessageHandler(customQtMsgHandler)
     return app

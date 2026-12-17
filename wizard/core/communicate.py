@@ -671,4 +671,4 @@ def get_stylesheet():
     Returns:
         str: The stylesheet as a string, typically defined in the `ressources._stylesheet_` variable.
     """
-    return ressources._stylesheet_
+    return ressources._default_stylesheet_
