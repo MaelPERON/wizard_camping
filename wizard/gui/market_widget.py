@@ -90,9 +90,18 @@ class artefact_item(QtWidgets.QFrame):
     def __init__(self, artefact, artefact_dic, parent=None):
         super(artefact_item, self).__init__(parent)
         self.artefact = artefact
-        self.artefact_dic = artefact_dic
+        self.artefact_dic: dict = artefact_dic
+        if "discount" not in self.artefact_dic:
+            self.artefact_dic["discount"] = 1
         self.build_ui()
         self.connect_functions()
+
+    @property
+    def discount(self):
+        discount = self.artefact_dic["discount"]
+        percentage = (1-discount) * -1 if discount < 1 else discount-1
+        prefix = "" if percentage < 0 else "+"
+        return f"{prefix}{int(percentage * 100)}%"
 
     def build_ui(self):
         self.setFixedSize(250, 140)
@@ -138,6 +147,12 @@ class artefact_item(QtWidgets.QFrame):
         self.stock_label = QtWidgets.QLabel()
         self.stock_label.setObjectName('bold_label')
         self.content_layout.addWidget(self.stock_label)
+
+        self.discount_label = QtWidgets.QLabel()
+        self.discount_label.setObjectName('red_label')
+        self.discount_label.setText(self.discount)
+        self.discount_label.setVisible(self.artefact_dic["discount"] != 1)
+        self.content_layout.addWidget(self.discount_label)
 
         self.content_layout.addSpacerItem(QtWidgets.QSpacerItem(
             0, 0, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Expanding))
