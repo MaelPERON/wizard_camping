@@ -127,6 +127,7 @@ class artefact_item(QtWidgets.QFrame):
         self.main_layout.addWidget(self.artefact_icon_widget)
 
         self.discount_label = QtWidgets.QLabel(self.discount)
+        self.discount_label.setObjectName('promo_tag')
         self.discount_label.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.discount_label.setVisible(self.artefact_dic["discount"] != 1)
         self.artefact_icon_layout.addWidget(
