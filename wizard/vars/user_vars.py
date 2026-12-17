@@ -51,6 +51,14 @@ _script_path_ = path_utils.join(_user_path_, 'script')
 _icons_path_ = path_utils.join(_user_path_, 'icons')
 _session_file_ = path_utils.join(_script_path_, 'session.py')
 
+# User themes
+_themes_ = dict()
+_theme_default_ = 'default'
+_themes_[_theme_default_] = path_utils.clean_path(
+    path_utils.abspath(path_utils.join('ressources', 'stylesheet.css')))
+_theme_christmas_ = 'christmas'
+_themes_[_theme_christmas_] = path_utils.clean_path(
+    path_utils.abspath(path_utils.join('ressources', 'stylesheet_christmas.css')))
 
 # Dictionary keys
 _user_ = 'user'
@@ -73,6 +81,7 @@ _production_calendar_context_ = 'production_calendar_context'
 _local_path_ = 'local_path'
 _popups_settings_ = 'popups_settings'
 _show_splash_screen_ = 'show_splash_screen'
+_theme_style_ = 'gui_theme'
 _show_latest_build_ = 'show_latest_build'
 _user_build_ = 'user_build'
 _creation_items_visibility_ = 'creation_items_visibility'
