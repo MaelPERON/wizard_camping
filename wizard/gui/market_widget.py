@@ -111,12 +111,20 @@ class artefact_item(QtWidgets.QFrame):
         self.main_layout = QtWidgets.QHBoxLayout()
         self.setLayout(self.main_layout)
 
+        self.artefact_icon_widget = QtWidgets.QWidget()
+        self.artefact_icon_widget.setFixedSize(70, 70)
+        self.artefact_icon_layout = QtWidgets.QGridLayout()
+        self.artefact_icon_layout.setContentsMargins(0, 0, 0, 0)
+        self.artefact_icon_widget.setLayout(self.artefact_icon_layout)
+
         self.artefact_icon = QtWidgets.QLabel()
         self.artefact_icon.setAlignment(
             QtCore.Qt.AlignmentFlag.AlignHCenter | QtCore.Qt.AlignmentFlag.AlignTop)
         self.artefact_icon.setPixmap(QtGui.QIcon(
             self.artefact_dic['icon']).pixmap(70))
-        self.main_layout.addWidget(self.artefact_icon)
+        self.artefact_icon_layout.addWidget(self.artefact_icon, 0, 0)
+
+        self.main_layout.addWidget(self.artefact_icon_widget)
 
         self.content_widget = QtWidgets.QWidget()
         self.content_layout = QtWidgets.QVBoxLayout()
