@@ -239,6 +239,13 @@ class artefact_item(QtWidgets.QFrame):
         self.discount_label.setEnabled(
             self.isEnabled() and self.buy_button.isEnabled())
 
+        state = "expensive" if self.discount.startswith("+") else "cheaper"
+        if self.discount_label.property("state") != state:
+            self.discount_label.setProperty("state", state)
+            self.discount_label.style().unpolish(self.discount_label)
+            self.discount_label.style().polish(self.discount_label)
+            self.discount_label.update()
+
     def update_stock(self, stock):
         self.stock_label.setText(f"Stock : {int(stock)} left")
         if stock == 1:

@@ -908,10 +908,19 @@ QTableView::item:selected:!active{
 
 #promo_tag{
 	color: white;
-	background-color: #f0605b;
 	border-radius: 12px;
 	padding: 3px 6px;
 	font-weight: bold;
+}
+
+#promo_tag[state="cheaper"]{
+	color: white;
+	background-color: #7cbe6f;
+}
+
+#promo_tag[state="expensive"]{
+	color: white;
+	background-color: #f0605b;
 }
 
 #promo_tag:disabled{
