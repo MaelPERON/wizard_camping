@@ -35,6 +35,13 @@ from wizard.gui import project_manager_widget
 logger = logging.getLogger(__name__)
 
 
+def apply_stylesheet(app: QtWidgets.QApplication):
+    stylesheet_path = ressources._default_stylesheet_
+
+    with open(stylesheet_path, 'r') as f:
+        app.setStyleSheet(f.read())
+
+
 def get_app():
     os.environ["QT_SCALE_FACTOR"] = user.user().get_app_scale()
 
@@ -69,8 +76,7 @@ def get_app():
     QtGui.QFontDatabase.addApplicationFont("ressources/fonts/Roboto-Thin.ttf")
     QtGui.QFontDatabase.addApplicationFont(
         "ressources/fonts/Roboto-ThinItalic.ttf")
-    with open(ressources._default_stylesheet_, 'r') as f:
-        app.setStyleSheet(f.read())
+    apply_stylesheet(app)
     QtCore.qInstallMessageHandler(customQtMsgHandler)
     return app
 
