@@ -90,9 +90,18 @@ class artefact_item(QtWidgets.QFrame):
     def __init__(self, artefact, artefact_dic, parent=None):
         super(artefact_item, self).__init__(parent)
         self.artefact = artefact
-        self.artefact_dic = artefact_dic
+        self.artefact_dic: dict = artefact_dic
+        if "discount" not in self.artefact_dic:
+            self.artefact_dic["discount"] = 1
         self.build_ui()
         self.connect_functions()
+
+    @property
+    def discount(self):
+        discount = self.artefact_dic["discount"]
+        percentage = (1-discount) * -1 if discount < 1 else discount-1
+        prefix = "" if percentage < 0 else "+"
+        return f"{prefix}{int(percentage * 100)}%"
 
     def build_ui(self):
         self.setFixedSize(250, 140)
@@ -102,12 +111,29 @@ class artefact_item(QtWidgets.QFrame):
         self.main_layout = QtWidgets.QHBoxLayout()
         self.setLayout(self.main_layout)
 
+        self.artefact_icon_widget = QtWidgets.QWidget()
+        self.artefact_icon_widget.setFixedSize(70, 70)
+        self.artefact_icon_layout = QtWidgets.QGridLayout()
+        self.artefact_icon_layout.setContentsMargins(0, 0, 0, 0)
+        self.artefact_icon_widget.setLayout(self.artefact_icon_layout)
+
         self.artefact_icon = QtWidgets.QLabel()
         self.artefact_icon.setAlignment(
             QtCore.Qt.AlignmentFlag.AlignHCenter | QtCore.Qt.AlignmentFlag.AlignTop)
         self.artefact_icon.setPixmap(QtGui.QIcon(
             self.artefact_dic['icon']).pixmap(70))
-        self.main_layout.addWidget(self.artefact_icon)
+        self.artefact_icon_layout.addWidget(self.artefact_icon, 0, 0)
+
+        self.main_layout.addWidget(self.artefact_icon_widget)
+
+        self.discount_label = QtWidgets.QLabel(self.discount)
+        self.discount_label.setObjectName('promo_tag')
+        self.discount_label.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
+        self.discount_label.setVisible(self.artefact_dic["discount"] != 1)
+        self.artefact_icon_layout.addWidget(
+            self.discount_label, 0, 0,
+            QtCore.Qt.AlignmentFlag.AlignBottom |
+            QtCore.Qt.AlignmentFlag.AlignRight)
 
         self.content_widget = QtWidgets.QWidget()
         self.content_layout = QtWidgets.QVBoxLayout()
@@ -156,11 +182,36 @@ class artefact_item(QtWidgets.QFrame):
         self.button_layout.addSpacerItem(QtWidgets.QSpacerItem(
             0, 0, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Fixed))
 
-        self.buy_button = QtWidgets.QPushButton(
-            f"{self.artefact_dic['price']} | Buy")
-        self.buy_button.setStyleSheet('padding:2px')
-        self.buy_button.setIcon(QtGui.QIcon(ressources._coin_icon_))
-        self.buy_button.setIconSize(QtCore.QSize(18, 18))
+        self.buy_button = QtWidgets.QPushButton()
+        self.buy_button.setStyleSheet('padding:0px')
+        self.buy_button_layout = QtWidgets.QHBoxLayout()
+        self.buy_button_layout.setContentsMargins(2, 2, 2, 2)
+        self.buy_button.setLayout(self.buy_button_layout)
+        
+        has_discount = self.artefact_dic["discount"] != 1
+        self.original_price_label = QtWidgets.QLabel(
+            str(self.artefact_dic['price']))
+        original_price_font = self.original_price_label.font()
+        original_price_font.setStrikeOut(True)
+        self.original_price_label.setFont(original_price_font)
+        self.original_price_label.setObjectName('original_price_label')
+        self.original_price_label.setVisible(has_discount)
+        self.buy_button_layout.addWidget(self.original_price_label)
+
+        discounted_price = round(
+            self.artefact_dic['price'] * self.artefact_dic["discount"])
+        self.discounted_price_label = QtWidgets.QLabel(str(discounted_price))
+        self.discounted_price_label.setObjectName('bold_label')
+        self.buy_button_layout.addWidget(self.discounted_price_label)
+
+        self.coin_icon_label = QtWidgets.QLabel()
+        self.coin_icon_label.setPixmap(
+            QtGui.QIcon(ressources._coin_icon_).pixmap(18))
+        self.buy_button_layout.addWidget(self.coin_icon_label)
+
+        self.buy_button.setMinimumSize(
+            self.buy_button_layout.sizeHint() + QtCore.QSize(8, 8))
+
         self.button_layout.addWidget(self.buy_button)
 
     def connect_functions(self):
@@ -173,14 +224,27 @@ class artefact_item(QtWidgets.QFrame):
         else:
             self.setEnabled(False)
             self.setStyleSheet('color:gray')
+        self.update_discount_tag()
 
     def update_buy_button(self, coins):
         if coins >= self.artefact_dic['price']:
             self.buy_button.setEnabled(True)
-            self.buy_button.setStyleSheet('padding:2px')
+            self.buy_button.setStyleSheet('padding:0px')
         else:
             self.buy_button.setEnabled(False)
-            self.buy_button.setStyleSheet('color:gray;padding:2px')
+            self.buy_button.setStyleSheet('color:gray;padding:0px')
+        self.update_discount_tag()
+
+    def update_discount_tag(self):
+        self.discount_label.setEnabled(
+            self.isEnabled() and self.buy_button.isEnabled())
+
+        state = "expensive" if self.discount.startswith("+") else "cheaper"
+        if self.discount_label.property("state") != state:
+            self.discount_label.setProperty("state", state)
+            self.discount_label.style().unpolish(self.discount_label)
+            self.discount_label.style().polish(self.discount_label)
+            self.discount_label.update()
 
     def update_stock(self, stock):
         self.stock_label.setText(f"Stock : {int(stock)} left")

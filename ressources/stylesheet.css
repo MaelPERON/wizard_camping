@@ -906,6 +906,32 @@ QTableView::item:selected:!active{
 	color: #f0605b;
 }
 
+#promo_tag{
+	color: white;
+	border-radius: 12px;
+	padding: 3px 6px;
+	font-weight: bold;
+}
+
+#promo_tag[state="cheaper"]{
+	color: white;
+	background-color: #7cbe6f;
+}
+
+#promo_tag[state="expensive"]{
+	color: white;
+	background-color: #f0605b;
+}
+
+#promo_tag:disabled{
+	color: #d6c6c6;
+	background-color: #8d5152;
+}
+
+#original_price_label{
+	color: rgba(255,255,255,110);
+}
+
 #orange_label{
 	color: #f79360;
 }
