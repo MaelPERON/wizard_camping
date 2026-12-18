@@ -94,7 +94,7 @@ def export_fbx(export_GRP_list, export_file, frange):
     return [export_file]
 
 
-def export_blend(export_GRP_list, export_file, make_local: bool = False):
+def export_blend(export_GRP_list, export_file, make_local: bool = True):
     material_assignments = {}
     for export_group in export_GRP_list:
         for obj in wizard_tools.get_all_children(export_group, meshes=1):
