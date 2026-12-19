@@ -123,10 +123,10 @@ def export_blend(export_GRP_list, export_file, make_local: bool = True):
     if data_to.worlds:
         bpy.context.scene.world = data_to.worlds[0]
 
-    # Make everything local
+    # Make objects, data and materials local, but keep images linked
     if make_local:
         bpy.ops.object.select_all(action='SELECT')
-        bpy.ops.object.make_local(type='ALL')
+        bpy.ops.object.make_local(type='SELECT_OBDATA_MATERIAL')
 
     for object_name, assignments in material_assignments.items():
         obj = bpy.data.objects.get(object_name)
